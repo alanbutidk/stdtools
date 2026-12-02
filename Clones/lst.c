@@ -477,7 +477,9 @@ int FindWindowsContents(const char *DirName, LstOptions *Opts) {
                        FindExSearchNameMatch, NULL, FIND_FIRST_EX_LARGE_FETCH);
 
   if (HFind == INVALID_HANDLE_VALUE) {
-    fwprintf(stderr, L"Failed to get file structure access!\n");
+    fwprintf(stderr,
+             L"\033[31mSerious error! Either the folder doesnt exist OR the "
+             L"'requested' file is a FILE...\n\033[0m");
     return 1;
   }
 

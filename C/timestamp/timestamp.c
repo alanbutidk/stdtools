@@ -1,5 +1,5 @@
 #define INCLUDE_SYSHEADERS
-#include "os.h"
+#include "../Headers/os.h"
 
 int Windows(const char *File) {
   struct __stat64 file_stat;
@@ -12,14 +12,15 @@ int Windows(const char *File) {
   __time64_t CreaTime = file_stat.st_ctime;
   char TimeBuff[512];
   _ctime64_s(TimeBuff, sizeof(TimeBuff), &ModTime);
-  printf("\033[33mLast modified: %s\n\033[0m", TimeBuff);
+  printf("\033[33mLast modified: %s\033[0m", TimeBuff);
   _ctime64_s(TimeBuff, sizeof(TimeBuff), &AccTime);
-  printf("\033[33mLast accessed: %s\n\033[0m", TimeBuff);
+  printf("\033[33mLast accessed: %s\033[0m", TimeBuff);
   _ctime64_s(TimeBuff, sizeof(TimeBuff), &CreaTime);
-  printf("\033[33mCreated: %s\n\033[0m", TimeBuff);
+  printf("\033[33mCreated: %s\033[0m", TimeBuff);
   return 0;
 }
 
+#if OS_IS == 2
 int Linux(const char *File) {
   struct stat FileStat;
   if (stat(File, &FileStat) == -1) {
@@ -33,11 +34,12 @@ int Linux(const char *File) {
   printf("\033[33mLast accessed: %s\033[0m", ctime(&AccTime));
   return 0;
 }
+#endif
 
 int main(int argc, char *argv[]) {
 
 // Enable VT100 for windows.
-#if OS_IS == WINDOWS
+#if OS_IS == 1
   HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
   if (hOut == INVALID_HANDLE_VALUE)
     return 1;
@@ -50,7 +52,7 @@ int main(int argc, char *argv[]) {
 
   if (argc != 2) {
     printf("No args given! Use --help/-h for help\n");
-    return EXIT_FAILURE;
+    return 1;
   }
   char *FileName = argv[1];
   if (strcmp(argv[1], "--help") == 0 || strcmp(argv[1], "-h") == 0) {
@@ -71,13 +73,13 @@ int main(int argc, char *argv[]) {
     return 0;
   }
 // Main thing.
-#if OS_IS == WINDOWS
+#if OS_IS == 1
   Windows(FileName);
-#elif OS_IS == LINUX_UNIX
+#elif OS_IS == 1
   Linux(FileName);
 #else
-  return EXIT_FAILURE;
+  return 1;
 #endif
 
-  return EXIT_SUCCESS;
+  return 0;
 }

@@ -3,7 +3,7 @@
 #define _GNU_SOURCE
 #include "basic.h"
 
-#if OS_IS == WINDOWS
+#if OS_IS == 1
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -34,7 +34,7 @@
 #define INVALID_HANDLE INVALID_HANDLE_VALUE
 */
 
-#elif OS_IS == LINUX_UNIX
+#elif OS_IS == 2
 
 #include <fcntl.h>
 #include <linux/limits.h>
