@@ -1,1 +1,0 @@
-15 k _2 sx 10 si [ lx d 5 ^ 5 lx * - 1 + 5 lx 4 ^ * 5 - / lx r - sx li 1 - d si 0 !=N ] sN lNx lx p 
