@@ -10,6 +10,71 @@ These tools are either:
 
 ---
 
+## C clones
+
+### lst
+
+`lst` inside `Clones` is a fast-native directory listing tool.
+Its usage is listed:
+
+`lst <MY_DIR>`.
+
+```bat
+rem Windows directories.
+
+lst C:\Windows\System32
+lst "C:\Program Files"
+lst "C:\Program Files (x86)"
+lst C:\Users
+```
+
+```sh
+# Linux directories test
+lst /
+echo lst /home/ | sudo sh
+lst ~
+```
+
+### inside
+
+`inside` inside `Clones` is a fast-native file-concatenate tool that replicates `cat` functionality
+The usage to it as:
+
+```sh
+inside myfile.txt
+inside hello_world.c
+inside README.md
+inside # stdin
+```
+
+### fresh / sfresh
+
+`fresh` / `sfresh` is a screen-cleaning tool like `clean` or `cls`
+
+The `fresh` version (`in Windows`) being `4096 bytes or 1 NTFS cluster` and it skips `UCRT / libc` at all.
+
+While `sfresh` version uses `UCRT / libc`.
+
+---
+
+## C custom-tools
+
+### timestamp
+
+It uses native APIs to give the timestamp metadata of a file.
+
+Usage: `timestamp [FILE]`
+
+### clipb
+
+Uses native clipboard API to provide many functions 
+
+---
+
+## Real, tested proofs
+
+*Tested on a `Windows 10 22H2` 4 GB RAM Broadwell i3 U-suffix processor, inside `cmd.exe`.*
+
 > Python scripts use arghandle, a custom-built arg-parsing lib that provides click-based
 support out-of-the-box. Using only 1/2 libraries (which are stdlib-already).
 
@@ -107,6 +172,7 @@ python build.py version # or 'v'
 python build.py all # build everything
 python build.py ebuild # build exec
 python build.py tbuild # build timestamp
+python build.py cbuild # build clicalc
 ```
 
 ### License
